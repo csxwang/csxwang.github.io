@@ -5,21 +5,20 @@
 .about .main-content-wrapper { margin-bottom: 48px; }
 .about .content-area .story-block { margin-bottom: 24px; }
 .about .academic-links { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 0; font-size: 14px; }
-.about .latest-news { padding: 32px 36px 12px; margin-bottom: 48px; border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%); border-radius: 16px; background: color-mix(in srgb, var(--accent-color) 3%, var(--background-color)); }
-.about .news-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
-.about .news-eyebrow { display: block; color: var(--accent-color); font-size: 11px; font-weight: 600; letter-spacing: .14em; margin-bottom: 8px; }
-.about .news-heading h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 500; letter-spacing: -.03em; margin: 0; }
-.about .news-heading-dot { color: var(--accent-color); }
-.about .news-all-publications { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; flex-shrink: 0; }
-.about .news-list { list-style: none; padding: 0; margin: 0; }
-.about .news-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: baseline; gap: 20px; padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); }
-.about .news-list time { color: var(--accent-color); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.about .news-list p { margin: 0; font-size: 15px; line-height: 1.85; overflow-wrap: anywhere; }
-.about .news-list strong { color: var(--heading-color); font-weight: 500; }
-.about .news-list a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent-color), transparent 65%); text-underline-offset: 4px; }
+.about .latest-news { margin: 0 0 32px; }
+.about .latest-news h2, .about .short-bio-title { margin: 0 0 18px; font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+.about .news-list { list-style: none; margin: 0; padding: 0; }
+.about .news-list li { margin: 0 0 13px; font-size: 15px; line-height: 1.8; color: color-mix(in srgb, var(--default-color), transparent 8%); overflow-wrap: break-word; }
+.about .latest-news > .news-list > li:nth-child(n + 6) { display: none; }
+.about .news-list time { color: var(--accent-color); font-weight: 500; font-variant-numeric: tabular-nums; margin-right: 5px; white-space: nowrap; }
+.about .news-list strong { font-weight: 500; color: var(--heading-color); }
+.about .news-list a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent-color), transparent 60%); }
 .about .news-list a:hover { text-decoration-color: currentColor; }
-.about .news-tag { display: inline-block; padding: 1px 8px; margin-right: 7px; border-radius: 4px; background: color-mix(in srgb, var(--accent-color) 9%, var(--background-color)); color: var(--accent-color); font-size: 10px; font-weight: 600; letter-spacing: .035em; vertical-align: 1px; }
-.about .news-tag-milestone { background: color-mix(in srgb, var(--default-color) 7%, var(--background-color)); color: var(--default-color); }
+.about .news-archive-link { display: inline-flex; align-items: center; gap: 20px; padding: 10px 0; margin-top: 2px; color: var(--accent-color); font-size: 14px; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent-color), transparent 55%); transition: gap .25s ease, border-color .25s ease; }
+.about .news-archive-link svg { width: 34px; height: 20px; transition: transform .25s ease; }
+.about .news-archive-link:hover { gap: 28px; border-color: var(--accent-color); }
+.about .news-archive-link:hover svg { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .about .news-archive-link, .about .news-archive-link svg { transition: none; } }
 .about .research-interests > h2 { font-size: 22px; font-weight: 500; margin-bottom: 24px; }
 .about .research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 0; }
 .about .research-grid .expertise-item { flex-direction: column; gap: 16px; margin: 0; }
@@ -32,10 +31,7 @@
   .about .content-area { padding-left: 0; }
 }
 @media (max-width: 575px) {
-  .about .latest-news { padding: 24px 20px 8px; }
-  .about .news-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
-  .about .news-list li { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
-  .about .news-list p { font-size: 14px; }
+  .about .news-list li { font-size: 14px; }
   .about .research-grid { grid-template-columns: 1fr; }
   .about .research-grid .expertise-item { flex-direction: row; }
 }
@@ -59,7 +55,7 @@
                 <div class="col-lg-4" data-aos="fade-right" data-aos-delay="200">
                   <div class="profile-section">
                     <div class="profile-image-container">
-                      <img src="assets/img/person/x.png" class="img-fluid" alt="Portrait of Xin Wang">
+                      <img src="assets/img/person/x.jpg" class="img-fluid" alt="Portrait of Xin Wang">
                     </div>
                     <div class="profile-meta">
                       <div class="location">
@@ -77,9 +73,24 @@
                 <div class="col-lg-8" data-aos="fade-left" data-aos-delay="250">
                   <div class="content-area">
 
+                    <div class="latest-news" aria-labelledby="latest-news-title">
+                      <h2 id="latest-news-title">Latest News</h2>
+                      <!-- Keep confirmed dates; use a year when the month is unknown. -->
+                      <ul class="news-list">
+                        <li><time datetime="2026-09">[Dec. 2026]</time> Our <a href="#portfolio">Loopy: Seamless Video Loop Generation via Anchored Looping Shift of Positional Embedding</a> was accepted by <strong>ACM TOG (Proceedings of SIGGRAPH Asia 2026)</strong>.</li>
+                        <li><time datetime="2026-09">[Sep. 2026]</time> I joined <strong>AiDLab, The Hong Kong Polytechnic University</strong>, as a Postdoctoral Research Fellow.</li>
+                        <li><time datetime="2026">[2026]</time> Our <a href="#portfolio">Semantic-aware Low-Light Image Colorization</a> was accepted by <strong>CGI 2026</strong>.</li>
+                        <li><time datetime="2026">[2026]</time> Our <a href="EPSC_TNNLS.html">Learning External Point-Set Context for Point Cloud Segmentation</a> was accepted by <strong>IEEE TNNLS</strong>.</li>
+                        <li><time datetime="2026-03">[Mar. 2026]</time> I completed my <strong>Ph.D.</strong> at The Hong Kong Polytechnic University, supervised by Prof. Ping Li.</li>
+                        <li><time datetime="2025">[2025]</time> <a href="HRC-Net-details.html">Our HRC-Net</a> was accepted by <strong>ACM TOG (Proceedings of SIGGRAPH Asia 2025)</strong>.</li>
+                      </ul>
+                      <a class="news-archive-link" href="more_news.html"><span>More news</span><svg viewBox="0 0 36 20" fill="none" aria-hidden="true"><path d="M1 10h32M25 2l8 8-8 8" stroke="currentColor" stroke-width="1.25"/></svg></a>
+                    </div>
+
                     <div class="story-block">
+                      <h2 class="short-bio-title">Short Bio</h2>
                       <!-- I will work as a postdoctoral researcher woring with <a hr -->
-                      <p class="lead-text" align="justify">I obtained my Ph.D. degree from the Department of Computing, The Hong Kong Polytechnic University in 2026, under the supervision of <a href="https://web.comp.polyu.edu.hk/pinli/" target="_blank">Prof. Ping Li</a>. Before that, I obtained bachelor's degree in Computer Science and Technology from Dalian University of Technology.
+                      <p class="lead-text" align="justify">I am a Postdoctoral Fellow at the <a href="https://www.aidlab.hk/target="_blank">Laboratory for Artificial Intelligence in Design (AiDLab)</a>, The Hong Kong Polytechnic University, working with <a href="https://www.polyu.edu.hk/sd/people/academic-staff/luximon-tina/" target="_blank">Prof. Yan Luximon</a>. I obtained my Ph.D. degree from the Department of Computing, The Hong Kong Polytechnic University in 2026, under the supervision of <a href="https://web.comp.polyu.edu.hk/pinli/" target="_blank">Prof. Ping Li</a>. Before that, I obtained bachelor's degree in Computer Science and Technology from Dalian University of Technology.
                       </p>
 
                       <p align="justify">My research interests lie at the intersection of computer vision, computer graphics, and machine learning, with a focus on developing deep generative networks for realistic content generation and editing. My work addresses challenges in information decomposition and collaborative learning, with applications in content generation, image and video editing, and 3D anatomical modeling. My research has been published in premier venues in computer vision and graphics (e.g., SIGGRAPH Asia/ICCV/NeurIPS).
@@ -97,39 +108,6 @@
                 </div>
 
               </div>
-            </div>
-
-            <div class="latest-news" aria-labelledby="latest-news-title">
-              <div class="news-heading">
-                <div>
-                  <span class="news-eyebrow">RESEARCH &amp; MILESTONES</span>
-                  <h2 id="latest-news-title">Latest News<span class="news-heading-dot" aria-hidden="true">.</span></h2>
-                </div>
-                <a class="news-all-publications" href="#portfolio">All publications <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              </div>
-              <!-- Use confirmed dates only; newest news belongs at the top. -->
-              <ol class="news-list">
-                <li>
-                  <time datetime="2026">2026</time>
-                  <p><span class="news-tag">CGI</span> Our work on <a href="#portfolio">semantic-aware exemplar-based low-light image colorization</a> appears at <strong>CGI 2026</strong>.</p>
-                </li>
-                <li>
-                  <time datetime="2026">2026</time>
-                  <p><span class="news-tag">TNNLS</span> <a href="EPSC_TNNLS.html">Learning External Point-Set Context for Point Cloud Segmentation</a> appears in <strong>IEEE TNNLS</strong>.</p>
-                </li>
-                <li>
-                  <time datetime="2026">2026</time>
-                  <p><span class="news-tag news-tag-milestone">Milestone</span> I received my <strong>Ph.D.</strong> from the Department of Computing, The Hong Kong Polytechnic University, supervised by Prof. Ping Li.</p>
-                </li>
-                <li>
-                  <time datetime="2025">2025</time>
-                  <p><span class="news-tag">TOG</span> <a href="HRC-Net-details.html">HRC-Net</a>, our work on multi-domain image inpainting, appears in <strong>ACM TOG / SIGGRAPH Asia 2025</strong>.</p>
-                </li>
-                <li>
-                  <time datetime="2025">2025</time>
-                  <p><span class="news-tag">ICCV</span> Our work on <a href="NoiseController.html">NoiseController</a> and retrieval self-augmented camouflaged object detection appears at <strong>ICCV 2025</strong>.</p>
-                </li>
-              </ol>
             </div>
 
             <div class="research-interests" aria-labelledby="research-interests-title">
