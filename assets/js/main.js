@@ -9,6 +9,15 @@
 (function() {
   "use strict";
 
+  // Sections may finish loading after the window load event has already fired.
+  function onPageLoad(callback) {
+    if (document.readyState === 'complete') {
+      callback();
+    } else {
+      window.addEventListener('load', callback, { once: true });
+    }
+  }
+
   /**
    * Header toggle
    */
@@ -50,7 +59,7 @@
    */
   const preloader = document.querySelector('#preloader');
   if (preloader) {
-    window.addEventListener('load', () => {
+    onPageLoad(() => {
       preloader.remove();
     });
   }
@@ -73,7 +82,7 @@
     });
   });
 
-  window.addEventListener('load', toggleScrollTop);
+  onPageLoad(toggleScrollTop);
   document.addEventListener('scroll', toggleScrollTop);
 
   /**
@@ -87,7 +96,7 @@
       mirror: false
     });
   }
-  window.addEventListener('load', aosInit);
+  onPageLoad(aosInit);
 
   /**
    * Initiate Pure Counter
@@ -168,12 +177,12 @@
     });
   }
 
-  window.addEventListener("load", initSwiper);
+  onPageLoad(initSwiper);
 
   /**
    * Correct scrolling position upon page load for URLs containing hash links.
    */
-  window.addEventListener('load', function(e) {
+  onPageLoad(function(e) {
     if (window.location.hash) {
       if (document.querySelector(window.location.hash)) {
         setTimeout(() => {
@@ -207,7 +216,7 @@
       }
     })
   }
-  window.addEventListener('load', navmenuScrollspy);
+  onPageLoad(navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
 })();

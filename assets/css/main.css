@@ -1707,6 +1707,14 @@ section,
   margin-bottom: 0.5rem;
 }
 
+.resume .professional-journey .experience-timeline .timeline-item .timeline-content .position-meta .timeline-venue {
+  font-size: 0.9rem;
+  color: var(--accent-color);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 .resume .professional-journey .experience-timeline .timeline-item .timeline-content .position-meta .timeline-year {
   font-size: 0.9rem;
   color: var(--accent-color);
@@ -2158,6 +2166,10 @@ section,
 .portfolio .portfolio-meta .portfolio-category {
   color: var(--accent-color);
   font-family: var(--heading-font);
+}
+
+.portfolio .portfolio-meta .portfolio-venue {
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
 }
 
 .portfolio .portfolio-meta .portfolio-year {
@@ -2892,8 +2904,9 @@ section,
 }
 
 .portfolio-details .hero-section .project-header .project-meta .category,
+.portfolio-details .hero-section .project-header .project-meta .venue,
 .portfolio-details .hero-section .project-header .project-meta .year {
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.1em;
