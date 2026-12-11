@@ -34,6 +34,33 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+
+  <style>
+    #recedit-gallery .result-card { margin: 0; }
+    #recedit-gallery .result-media { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #101720; }
+    #recedit-gallery .result-media img, #recedit-gallery .result-media video { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 0; transform: none; }
+    #recedit-gallery .video-cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; width: 100%; border: 0; color: white; background: linear-gradient(transparent, rgba(0,0,0,.28)); cursor: pointer; touch-action: manipulation; }
+    #recedit-gallery .video-cover[hidden], #recedit-gallery .video-error[hidden] { display: none; }
+    #recedit-gallery .play-icon { display: grid; place-items: center; width: 52px; height: 52px; padding-left: 3px; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); background: rgba(16,23,32,.65); font-size: 20px; transition: background .2s ease; }
+    #recedit-gallery .video-cover:hover .play-icon { background: rgba(0,0,0,.9); }
+    #recedit-gallery .video-cover:focus-visible { outline: 3px solid var(--accent-color); outline-offset: -4px; }
+    #recedit-gallery .video-cover > span:last-child { font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.4; }
+    #recedit-gallery figcaption { padding: 12px 0; font-size: 14px; color: var(--default-color); }
+    #recedit-gallery .video-error { font-size: 13px; }
+
+    /* Essential navigation stays visible without scroll-animation timing. */
+    #project-navigation { display: block; position: relative; opacity: 1; transform: none; margin-top: 32px; padding-top: 28px; }
+    #project-navigation .nav-wrapper { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 20px; align-items: center; }
+    #project-navigation .nav-link { order: 0; min-width: 0; }
+    #project-navigation .prev-project { text-align: left; justify-self: start; }
+    #project-navigation .next-project { text-align: right; justify-self: end; }
+    #project-navigation .all-projects { justify-self: center; }
+    #project-navigation a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 5px; }
+    @media (max-width: 575px) {
+      #project-navigation .nav-wrapper { grid-template-columns: 1fr; gap: 20px; }
+      #project-navigation .prev-project, #project-navigation .next-project { justify-self: center; text-align: center; }
+    }
+  </style>
 </head>
 
 <body class="portfolio-details-page">
@@ -130,7 +157,7 @@
             </div>
             <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
               <div class="hero-image">
-                <img src="assets/img/publication/HRC-Net_2.png" alt="Project showcase" class="img-fluid" loading="lazy" style="height: 100%;">
+                <img src="PublicationDetails/RecEdit-Drive/Result.png" alt="Project showcase" class="img-fluid" loading="lazy" style="height: 100%;">
               </div>
             </div>
           </div>
@@ -138,9 +165,9 @@
 
 
           <div class="img-fluid" data-aos="fade-left" data-aos-delay="100">
-              <img src="assets/img/publication/HRC-Net_overview.png" alt="Overview of HRC-Net with the hypothesis, collaboration, and representative sub-networks. We implement the hypothesis sub-network as a CVAE that regards the multi-domain image data with damaged regions as the condition, embedding the complete counterparts into the hypothesis space. The hypothesis maps sampled from the hypothesis space represent the possible contents for repairing the damaged images. The collaboration and representative sub-networks are implemented as VAEs. Each VAE consists of the encoder and decoder branches. We convolve the collaboration-kernel and representative-score maps with the hypothesis maps to consider the complementary information of different domains for repairing the target image. {We use RGB and depth images as examples of target and auxiliary domains for HRC-Net architecture illustration, while more image domains are naturally supported." class="img-fluid glightbox">
+              <img src="PublicationDetails/RecEdit-Drive/overview.png" alt="Overview of RecEdit-Drive. We utilize a depth encoder to extract positional information from depth maps obtained from 3D bounding boxes, and use a pretrained image encoder to provide contextual features. These features are then fed into the ResBlock and attention modules within the diffusion-based video editing model. In spatial feature warping (SFW), multiple relevant novel viewpoints obtained from SV3D and masks MB are used to construct the target latent features, which are fused with the arbitrary target view of the foreground object for each video frame. In spatiotemporal collaborative modeling (SCM), we employ a gaussian cross-view attention to model spatiaotemporal collaborations across frames. Additionally, we design a background noise replacement strategy to reconstruct a correct background structure at the early denoising stages." class="img-fluid glightbox">
           </div>
-          <p align="center">Overview of HRC-Net with the hypothesis, collaboration, and representative sub-networks.</p>
+          <p align="center">Overview of RecEdit-Drive. We utilize a depth encoder to extract positional information from depth maps obtained from 3D bounding boxes, and use a pretrained image encoder [42] to provide contextual features. These features are then fed into the ResBlock and attention modules within the diffusion-based video editing model. In spatial feature warping (SFW), multiple relevant novel viewpoints obtained from SV3D and masks MB are used to construct the target latent features, which are fused with the arbitrary target view of the foreground object for each video frame. In spatiotemporal collaborative modeling (SCM), we employ a gaussian cross-view attention to model spatiaotemporal collaborations across frames. Additionally, we design a background noise replacement strategy to reconstruct a correct background structure at the early denoising stages.</p>
 
 
 <!-- 
@@ -187,23 +214,23 @@
           <div class="showcase-gallery">
             
             <div class="gallery-item large" data-aos="fade-up" data-aos-delay="100">
-              <img src="assets/img/publication/HRC-Net_H.png" alt="Detailed architecture of the hypothesis sub-network with the en- coder, condition, and decoder branches. The encoder and condition branches take input as the complete and corrupted images and output the mean-value and standard-deviation maps. There is a KL divergence loss for restricting the mean-value and standard-deviation maps, which are outputs by the encoder and condition branches, to represent similar distributions. The solid and dotted arrows mean that we solely connect the encoder or condition branch to the decoder branch during training or inference. The decoder takes input as the latent-variable, mean-value and standard-deviation maps, outputting multiple hypothesis maps for each image domain. There is L2 loss for penalizing the difference between the ground truth and output hypothesis maps." class="img-fluid glightbox">
+              <img src="PublicationDetails/RecEdit-Drive/view.png" alt="Detailed architecture of Spatial Feature Warping. We utilize multiple relevant reference-view latent features from SV3D, compute the homography set H between the reference and target views, and construct the edited target feature through warping. The obtained feature is enhanced through cross-attention. The enhanced feature transformed and resized by T, and then fused with the video latent via a zero convolution layer." class="img-fluid glightbox">
             </div>
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
-              <img src="assets/img/publication/HRC-Net_S.png" alt="Detailed architecture of the representative sub-network with the encoder and decoder branches. The encoder branch takes input as the visual feature maps of different image domains and the representative-score map computed for each hypothesis map. We use the KL divergence loss to restrict the mean-value and standard-deviation maps to represent the normal distribution. The decoder takes input as the latent-variable, mean-value and standard-deviation maps, outputting multiple representative-score maps for each hypothesis map. There is a L2 loss with a margin for penalizing the difference between the input and output representative-score maps." class="img-fluid glightbox">
+              <img src="PublicationDetails/RecEdit-Drive/spatialtemporal.png" alt="Detailed architecture of Spatiotemporal Collaborative Modeling." class="img-fluid glightbox">
             </div>
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
-              <img src="assets/img/publication/HRC-Net_K.png" alt="Detailed architecture of the collaboration sub-network with the encoder and decoder branches. The encoder branch takes as input the visual feature maps of different image domains and the collaboration-kernel map computed for each hypothesis map. We use the KL divergence loss to restrict the mean-value and standard-deviation maps to represent the normal distribution. The decoder takes input as the latent-variable, mean-value and standard-deviation maps, outputting multiple collaboration-kernel maps for each hypothesis map. There is a L2 loss with a margin for penalizing the difference between the input and output collaboration-kernel maps." class="img-fluid glightbox">
+              <img src="PublicationDetails/RecEdit-Drive/noise.png" alt="The illustration of Noise Replace. During the early denoising stage, the background of the denoised result is replaced with the corresponding background noise from the same timestep in the forward diffusion process." class="img-fluid glightbox">
             </div>
           </div>
-          <p align="center">Detailed network architecture of the hypothesis, collaboration, and representative sub-networks.</p>
+          <p align="center">Detailed network architectures.</p>
 
          <div class="img-fluid" data-aos="fade-left" data-aos-delay="200">
-              <img src="assets/img/publication/HRC-Net_result1.png" alt="The visual comparisons on Places2 dataset. We provide the evaluation performance (e.g., PSNR and SSIM) below the images. Our HRC-Net surpasses other methods for the restoration of damaged regions." class="img-fluid glightbox">
+              <img src="PublicationDetails/RecEdit-Drive/reuslt1.png" alt="" class="img-fluid glightbox">
         </div>
-          <p align="left"> The visual comparisons on Places2 dataset. We provide the evaluation performance (e.g., PSNR and SSIM) below the images. Our HRC-Net surpasses other methods for the restoration of damaged regions.</p>
+          <!-- <p align="left"></p> -->
 
-          <div class="img-fluid" data-aos="fade-left" data-aos-delay="200">
+          <!-- <div class="img-fluid" data-aos="fade-left" data-aos-delay="200">
               <img src="assets/img/publication/HRC-Net_result2.png" alt="The inpainting results on the test sets of CityScapes and Outdoor Scenes. Our HRC-Net can better repair the lost context information and achieve better inpainting performance." class="img-fluid glightbox">
         </div>
           <p align="center"> The inpainting results on the test sets of CityScapes and Outdoor Scenes. Our HRC-Net can better repair the lost context information and achieve better inpainting performance.</p>
@@ -211,7 +238,7 @@
         <div class="img-fluid" data-aos="fade-left" data-aos-delay="200">
               <img src="assets/img/publication/HRC-Net_result3.png" alt="We show the visualizations of HRC-Net and other inpainting methods on CelebA dataset. Our HRC-Net surpasses other methods for the restoration of damaged regions." class="img-fluid glightbox">
         </div>
-          <p align="left"> We show the visualizations of HRC-Net and other inpainting methods on CelebA dataset. Our HRC-Net surpasses other methods for the restoration of damaged regions.</p>
+          <p align="left"> We show the visualizations of HRC-Net and other inpainting methods on CelebA dataset. Our HRC-Net surpasses other methods for the restoration of damaged regions.</p> -->
 
 
       </div>
@@ -220,8 +247,8 @@
             <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
               <div class="main-content">
                 <h2>Design Philosophy</h2>
-                <p>Single-domain inpainting approaches recover the missing information directly from RGB image. However, without any guidance of missing area, the recovered information is very random. Existing multi-domain inpainting approaches utilize auxiliary information, like segmentation map, which is generated from the damaged RGB image. The networks generate the inpainted image using these damaged images as inputs. However, without the recovered auxiliary information, the recovered information in predicted image may be different from that in original image.</p>
-                <p>We extend the key idea of utilizing auxiliary images by leveraging multiple input modalities to provide visual cues in different representations of the same scene to repair the corrupted regions. Unlike conventional methods that sequentially repair auxiliary inputs before using them for spatial texture completion, our approach jointly models RGB and auxiliary modalities in a unified latent space. This co-optimization enables cross-modal completion – where modalities mutually enhance each other – before any transformation to explicit spatial representations. Moreover, in complex scenes with multiple coexisting objects, a single corrupted pixel may correspond to multiple plausible visual hypotheses – each representing to distinct appearance possibilities with varying likelihoods. These hypotheses function as visual representatives for potential content, influenced by surrounding pixels and global contextual cues. The most probable reconstructions emerge when these hypotheses maintain spatial and semantic coherence with neighboring regions, while lower-probability candidates contribute proportionally less in the restoration. Explicitly estimating the potential contribution of the visual representatives enables adaptive fusion of the most plausible hypotheses while suppressing less probable candidates.</p>
+                <p>To enhance the spatial and contextual control, it is intuitive to explore the fusion of generation and reconstruction. Some works utilized generative priors in reconstruction procedure, enhancing the texture and structure of reference images in video editing. However, such methods usually struggle in dynamic object editing due to the inadequate modeling of spatiotemporal consistency. By leveraging the spatiotemporal modeling capability of diffusion models, recent works take 3D structural priors to guide generative diffusion models for enhancing spatiotemporal consistency in the editing of dynamic objects. However, they rely solely on 3D structural information obtained from a single view within a sequence of fixed view sequences for each video frame, which may lead to geometric distortions and temporal inconsistencies in the edited results.</p>
+                <p>We introduce RecEdit-Drive that utilizes a reconstruction model during the generative diffusion process, enhancing spatiotemporal consistency in video editing while ensuring structural and contextual coherence. Our RecEdit-Drive consists of a Spatial Feature Warping (SFW) module and a Spatiotemporal Collaborative Modeling (SCM) module, achieving various editing operations, such as insertion, deletion, replacement, and repositioning of foreground objects. In Spatial Feature Warping module, we utilize multiple relevant novel views from a video diffusion model in constructing the target view of edited dynamic objects, ensuring precise spatial structural construction from arbitrary viewpoints. Our SFW improves the fixed view reconstruction in the existing methods, enhancing the spatiotemporal consistency for variations in foreground objects. In SCM, we propose a Gaussian cross-view attention mechanism to model the spatiotemporal collaborations across frames, thereby enhancing the overall spatiotemporal consistency and improving contextual coherence. Additionally, we design a soft mask weighting strategy for our SCM module to facilitate smoother transitions in the edited boundary regions and prevent the occurrence of artifacts. We also design an inference strategy that replaces predicted background noise with the corresponding noise sampled from the same position in the corresponding timestep intermediate in the forward diffusion process at early denoising stages. This strategy utilizes noise manipulation to reconstruct a correct background structure, which provides a reliable reference for foreground objects editing, enhancing structural and contextual coherence.</p>
                 <p></p>
               </div>
             </div>
@@ -238,7 +265,7 @@
                 <div class="spec-item">
                   <h5>My Role</h5>
                   <p>Project Leader</p>
-                  <p>Design &amp; Develop Generative Networks</p>
+                  <p>Algorithm &amp; Network Design</p>
                   <p>Experiment &amp; Draft</p>
                 </div>
                 <div class="spec-item">
@@ -247,7 +274,7 @@
                 </div>
                 <div class="spec-item">
                   <h5>Deliverables</h5>
-                  <p>Accepted by TOG (SIGGRAPH Asia 2025)</p>
+                  <p>Accepted by CVPR 2026</p>
                 </div>
               </div>
             </div>
@@ -258,26 +285,23 @@
           <div class="row align-items-center">
             <div class="col-lg-5">
               <h2>Tools &amp; Technologies</h2>
-              <p>We use Pytorch to implement HRC-Net. We employ 26 convolutional layers to extract the visual feature maps from the corrupted images of different domains. We train HRC-Net for 500, 000 iterations, with a batch size of 16 on a single GeForce RTX 3090 GPU.</p>
+              <p>We use Pytorch to implement RecEdit-Drive. We train and evaluate RecEdit-Drive on the widely used nuScenes dataset, which contains 1,000 real-world driving scenes, each captured by six cameras at a sampling rate of 10 Hz for approximately 20 seconds. To train the editing model, we generate training samples by occluding foreground objects and background regions, accompanied by the corresponding editing conditions. This enables the model to reconstruct the scene according to the specified conditions. We construct 12,000 video clips, each consisting of 10 frames at a resolution of 576 × 1024, for training. Among them, 2,000 clips are specifically used for training inpainting capabilities. We build another 800 clips to evaluate the performance of our model.</p>
             </div>
             <div class="col-lg-6 offset-lg-1">
               <div class="tools-grid">
                 <div class="tool-category" data-aos="fade-up" data-aos-delay="200">
                   <h5>Requirements</h5>
                   <div class="tool-list">
-                    <span class="tool-item">Python 3.7</span>
-                    <span class="tool-item">PyTorch 1.8.1</span>
-                    <span class="tool-item">CUDA Version 11.3</span>
+                    <span class="tool-item">Python 3.10</span>
+                    <span class="tool-item">PyTorch 2.1.1</span>
+                    <span class="tool-item">Torchvision 0.16.1</span>
+                    <span class="tool-item">xFormers 0.0.23</span>
                   </div>
                 </div>
                 <div class="tool-category" data-aos="fade-up" data-aos-delay="250">
                   <h5>Datasets</h5>
                   <div class="tool-list">
-                    <span class="tool-item"><a href="https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html" target="_blank">CelebA</a></span>
-                    <span class="tool-item"><a href="http://places2.csail.mit.edu" target="_blank">Places2</a></span>
-                    <span class="tool-item"><a href="https://www.cityscapes-dataset.com" target="_blank">CityScapes</a></span>
-                     <span class="tool-item"><a href="https://github.com/xinntao/SFTGAN" target="_blank">Outdoor Scenes</a></span>
-                     <span class="tool-item"><a href="https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html" target="_blank">NYU-Depth-v2</a></span>
+                    <span class="tool-item"><a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Caesar_nuScenes_A_Multimodal_Dataset_for_Autonomous_Driving_CVPR_2020_paper.pdf" target="_blank">nuScenes</a></span>
                   </div>
                 </div>
               </div>
@@ -312,59 +336,40 @@
           </div>
         </div>
  -->
-        <div class="additional-gallery" data-aos="fade-up" data-aos-delay="100">
-          <div class="gallery-slider swiper init-swiper">
-            <script type="application/json" class="swiper-config">
-              {
-                "loop": true,
-                "speed": 600,
-                "autoplay": {
-                  "delay": 4000
-                },
-                "slidesPerView": 1,
-                "spaceBetween": 30,
-                "breakpoints": {
-                  "768": {
-                    "slidesPerView": 2
-                  },
-                  "1200": {
-                    "slidesPerView": 3
-                  }
-                },
-                "pagination": {
-                  "el": ".swiper-pagination",
-                  "type": "bullets",
-                  "clickable": true
-                }
-              }
-            </script>
+        <div id="recedit-gallery" class="additional-gallery" data-aos="fade-up" data-aos-delay="100">
+          <div class="gallery-slider swiper init-swiper" aria-label="RecEdit-Drive image and video results">
+            <script type="application/json" class="swiper-config">{"loop": true, "speed": 600, "autoplay": {"delay": 4000, "disableOnInteraction": true, "pauseOnMouseEnter": true}, "slidesPerView": 1, "spaceBetween": 24, "breakpoints": {"768": {"slidesPerView": 2}, "1200": {"slidesPerView": 3}}, "pagination": {"el": ".swiper-pagination", "type": "bullets", "clickable": true}, "a11y": {"enabled": true}}</script>
             <div class="swiper-wrapper">
-              <div class="swiper-slide">
-                <img src="PublicationDetails/HRC-Net/case1.png" alt="" class="img-fluid glightbox" loading="lazy">
-
-              </div>
-              <div class="swiper-slide">
-                <img src="PublicationDetails/HRC-Net/case2.png" alt="Project detail" class="img-fluid glightbox" loading="lazy">
-              </div>
-              <div class="swiper-slide">
-                <img src="PublicationDetails/HRC-Net/case3.png" alt="Project detail" class="img-fluid glightbox" loading="lazy">
-              </div>
-              <div class="swiper-slide">
-                <img src="assets/img/publication/HRC-Net_userstudy.png" alt="Box plots of the average quality over the participants for each method on (a) CelebA, (b) Places2, and (c) CityScapes & Outdoor Scenes datasets. 
-                <br><br>We conduct a user study to assess the quality of generated visual con- tents over the state-of-the-art inpainting methods. We randomly select 30 corrupted images, including 10 from CelebA, 10 from Places2, 5 from CityScapes, and 5 from the Outdoor Scenes datasets. The evaluation is conducted through an online questionnaire. Total 39 participants, including 26 male and 13 female aged from 20 to 40, involved in this study. Each corrupted image, together with gener- ated results and ground truth, are placed side by side in a random order. Paticipants are required to assess the visual quality using a five-point Likert scale (1 is the worst and 5 is the best).
-                <br><br>Box plots present the comparative evaluation results across all datasets. Our HRC-Net demonstrates superior performance over all compet- ing methods, consistently achieving the highest user preferences. Notably, the user preference study reveals that our results are per- ceptually comparable to ground truth images, with HRC-Net even outperforming ground truth in the CelebA dataset evaluation. This exceptional performance suggests that our method can generate more visually appealing results than the original images in certain cases." class="img-fluid glightbox" loading="lazy">
-              </div>
+              <div class="swiper-slide"><figure class="result-card"><a class="result-media glightbox" href="PublicationDetails/RecEdit-Drive/result2.png" data-gallery="recedit-results"><img src="PublicationDetails/RecEdit-Drive/result2.png" alt="RecEdit-Drive qualitative comparison 2" loading="lazy"></a><figcaption>Qualitative comparison 2</figcaption></figure></div>
+              <div class="swiper-slide"><figure class="result-card"><a class="result-media glightbox" href="PublicationDetails/RecEdit-Drive/result3.png" data-gallery="recedit-results"><img src="PublicationDetails/RecEdit-Drive/result3.png" alt="RecEdit-Drive qualitative comparison 3" loading="lazy"></a><figcaption>Qualitative comparison 3</figcaption></figure></div>
+              <div class="swiper-slide"><figure class="result-card"><div class="result-media video-result">
+                <video class="slide-video" preload="metadata" playsinline aria-label="RecEdit-Drive: Deletion" src="PublicationDetails/RecEdit-Drive/Deletion-1.mp4#t=0.001">Your browser does not support embedded video. <a href="PublicationDetails/RecEdit-Drive/Deletion-1.mp4">Open video</a>.</video>
+                <button class="video-cover" type="button" aria-label="Play deletion video"><span class="play-icon" aria-hidden="true">▶</span><span>Play video</span></button>
+              </div><figcaption>Deletion</figcaption><p class="video-error" role="alert" hidden>Unable to play this video. <a href="PublicationDetails/RecEdit-Drive/Deletion-1.mp4">Open video directly</a>.</p></figure></div>
+              <div class="swiper-slide"><figure class="result-card"><div class="result-media video-result">
+                <video class="slide-video" preload="metadata" playsinline aria-label="RecEdit-Drive: Insertion" src="PublicationDetails/RecEdit-Drive/Insertion-1.mp4#t=0.001">Your browser does not support embedded video. <a href="PublicationDetails/RecEdit-Drive/Insertion-1.mp4">Open video</a>.</video>
+                <button class="video-cover" type="button" aria-label="Play insertion video"><span class="play-icon" aria-hidden="true">▶</span><span>Play video</span></button>
+              </div><figcaption>Insertion</figcaption><p class="video-error" role="alert" hidden>Unable to play this video. <a href="PublicationDetails/RecEdit-Drive/Insertion-1.mp4">Open video directly</a>.</p></figure></div>
+              <div class="swiper-slide"><figure class="result-card"><div class="result-media video-result">
+                <video class="slide-video" preload="metadata" playsinline aria-label="RecEdit-Drive: Replacement" src="PublicationDetails/RecEdit-Drive/Replacement-1.mp4#t=0.001">Your browser does not support embedded video. <a href="PublicationDetails/RecEdit-Drive/Replacement-1.mp4">Open video</a>.</video>
+                <button class="video-cover" type="button" aria-label="Play replacement video"><span class="play-icon" aria-hidden="true">▶</span><span>Play video</span></button>
+              </div><figcaption>Replacement</figcaption><p class="video-error" role="alert" hidden>Unable to play this video. <a href="PublicationDetails/RecEdit-Drive/Replacement-1.mp4">Open video directly</a>.</p></figure></div>
+              <div class="swiper-slide"><figure class="result-card"><div class="result-media video-result">
+                <video class="slide-video" preload="metadata" playsinline aria-label="RecEdit-Drive: Repositioning" src="PublicationDetails/RecEdit-Drive/Repositioning-4.mp4#t=0.001">Your browser does not support embedded video. <a href="PublicationDetails/RecEdit-Drive/Repositioning-4.mp4">Open video</a>.</video>
+                <button class="video-cover" type="button" aria-label="Play repositioning video"><span class="play-icon" aria-hidden="true">▶</span><span>Play video</span></button>
+              </div><figcaption>Repositioning</figcaption><p class="video-error" role="alert" hidden>Unable to play this video. <a href="PublicationDetails/RecEdit-Drive/Repositioning-4.mp4">Open video directly</a>.</p></figure></div>
             </div>
             <div class="swiper-pagination"></div>
           </div>
         </div>
 
-        <div class="project-nav" data-aos="fade-up" data-aos-delay="100">
+
+        <nav id="project-navigation" class="project-nav" aria-label="Project navigation">
           <div class="nav-wrapper">
-            <a href="#" class="nav-link prev-project">
+            <a href="Loopy.html" class="nav-link prev-project">
               <div class="nav-content">
                 <span class="nav-direction">← Previous</span>
-                <span class="nav-title"></span>
+                <span class="nav-title">Loopy</span>
               </div>
             </a>
             <a href="index.html#portfolio" class="nav-link all-projects">
@@ -378,7 +383,7 @@
               </div>
             </a>
           </div>
-        </div>
+        </nav>
 
       </div>
 
@@ -433,6 +438,40 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
+
+  <script>
+    window.addEventListener('load', () => {
+      const gallery = document.querySelector('#recedit-gallery');
+      const slider = gallery.querySelector('.swiper');
+      const videos = [...gallery.querySelectorAll('video')];
+      videos.forEach(video => {
+        const cover = video.parentElement.querySelector('.video-cover');
+        const error = video.closest('figure').querySelector('.video-error');
+        cover.addEventListener('click', async () => {
+          error.hidden = true;
+          videos.forEach(other => { if (other !== video) other.pause(); });
+          slider.swiper?.autoplay?.stop();
+          video.controls = true;
+          try { await video.play(); cover.hidden = true; }
+          catch (reason) { video.controls = false; cover.hidden = false; error.hidden = false; }
+        });
+        video.addEventListener('play', () => { slider.swiper?.autoplay?.stop(); cover.hidden = true; });
+        video.addEventListener('ended', () => {
+          video.controls = false;
+          cover.hidden = false;
+          slider.swiper?.autoplay?.start();
+        });
+      });
+      slider.swiper?.on('slideChange', () => {
+        videos.forEach(video => {
+          video.pause();
+          video.controls = false;
+          video.parentElement.querySelector('.video-cover').hidden = false;
+        });
+      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) videos.forEach(video => video.pause()); });
+    }, { once: true });
+  </script>
 </body>
 
 </html>
